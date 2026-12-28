@@ -21,13 +21,14 @@ Web de una sola página para un estudio que hace webs para negocios.
 - El símbolo del logo es `src/components/Isotipo.astro` (vector). Originales en el .zip de la raíz.
 
 ## Estructura (en este orden)
-1. Navbar fija: NEXORA, links Servicios / Portfolio / Proceso, botón lima "Quiero mi web"
+1. Navbar fija: NEXORA, links Servicios / Portfolio / Proceso / Preguntas, botón lima "Quiero mi web"
 2. Hero: título, subtítulo, "Quiero mi web" y "Ver ejemplos"
 3. Servicios: Landing Page, Web para tu negocio, Catálogo digital (no se ofrece tienda online ni ecommerce)
 4. Portfolio: barbería, restaurante y tienda de ropa
 5. Proceso en 4 pasos
-6. CTA final con botón a WhatsApp
-7. Footer simple: NEXORA CREATIVE STUDIO
+6. Preguntas frecuentes (acordeón, una abierta a la vez)
+7. CTA final con botón a WhatsApp
+8. Footer simple: NEXORA CREATIVE STUDIO
 
 ## Contenido
 - Todos los textos y el WhatsApp viven en `src/data/site.ts`. No escribir textos sueltos en los componentes.

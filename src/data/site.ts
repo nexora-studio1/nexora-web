@@ -30,6 +30,7 @@ export const site = {
     { texto: 'Servicios', link: '#servicios' },
     { texto: 'Portfolio', link: '#portfolio' },
     { texto: 'Proceso', link: '#proceso' },
+    { texto: 'Preguntas', link: '#preguntas' },
   ],
 
   hero: {
@@ -127,6 +128,36 @@ export const site = {
       { titulo: 'Diseñamos tu propuesta', texto: 'Preparamos una idea pensada para tu negocio.' },
       { titulo: 'Revisamos juntos', texto: 'La ves, nos decís qué cambiar y la ajustamos.' },
       { titulo: 'Tu web online', texto: 'La publicamos y queda lista para compartir.' },
+    ],
+  },
+
+  preguntas: {
+    titulo: 'Preguntas frecuentes',
+    lista: [
+      {
+        pregunta: '¿Cuánto cuesta una página web?',
+        respuesta:
+          'El precio depende del tipo de página, sus secciones y las funcionalidades que necesite tu negocio. Contactanos por WhatsApp y te preparamos un presupuesto a medida.',
+      },
+      {
+        pregunta: '¿Cuánto tiempo tarda el desarrollo?',
+        respuesta:
+          'Depende de la complejidad del proyecto y de la rapidez con la que recibamos el material necesario. Al empezar te decimos el plazo estimado.',
+      },
+      {
+        pregunta: '¿Tengo que proporcionar las fotos y los textos?',
+        respuesta: 'Podés proporcionarlos o podemos ayudarte a organizar el contenido necesario para tu web.',
+      },
+      {
+        pregunta: '¿Necesito pagar dominio y hosting?',
+        respuesta:
+          'Son servicios externos que se presupuestan por separado según lo que necesite tu proyecto. Te ayudamos a elegir las opciones adecuadas y nos encargamos de la configuración.',
+      },
+      {
+        pregunta: '¿Puedo modificar mi web después de publicarla?',
+        respuesta:
+          'Sí. Podemos presupuestar modificaciones y ofrecer mantenimiento opcional para que tu web siempre esté actualizada.',
+      },
     ],
   },
 

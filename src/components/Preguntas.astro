@@ -1,0 +1,54 @@
+---
+import { site } from '../data/site';
+---
+
+<section id="preguntas" class="contenedor pt-8 pb-14 md:pb-20 lg:pt-6">
+  <h2 class="titulo-seccion">{site.preguntas.titulo}</h2>
+  <!-- El mismo "name" en todas hace que solo una quede abierta a la vez -->
+  <div class="mt-8 border-b border-linea lg:mt-6">
+    {site.preguntas.lista.map((item) => (
+      <details name="preguntas" class="border-t border-linea">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-lg leading-snug font-bold transition-colors duration-200 hover:text-lima md:text-xl">
+          {item.pregunta}
+          <svg class="size-5 shrink-0 text-lima" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+            <path d="M1 10h18"></path>
+            <path class="vertical" d="M10 1v18"></path>
+          </svg>
+        </summary>
+        <p class="max-w-3xl pr-10 pb-6 text-base leading-relaxed text-suave md:text-lg">{item.respuesta}</p>
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* El "+" se convierte en "−" al abrir */
+  .vertical {
+    transform-origin: center;
+    transition: transform 0.25s ease-out;
+  }
+  details[open] .vertical {
+    transform: scaleY(0);
+  }
+
+  /* Despliegue suave en los navegadores que lo permiten; en el resto abre directo */
+  @supports (interpolate-size: allow-keywords) {
+    details {
+      interpolate-size: allow-keywords;
+    }
+    details::details-content {
+      height: 0;
+      overflow: clip;
+      transition:
+        height 0.25s ease-out,
+        content-visibility 0.25s allow-discrete;
+    }
+    details[open]::details-content {
+      height: auto;
+    }
+  }
+</style>
