@@ -11,7 +11,6 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
     background: var(--color-fondo);
     color-scheme: dark;
   }
@@ -25,6 +24,17 @@
     @apply font-extrabold uppercase text-balance;
     line-height: 0.98;
     letter-spacing: -0.03em;
+  }
+
+  /* Al saltar desde el menú, la sección arranca justo debajo de la barra fija */
+  section[id] {
+    scroll-margin-top: 4rem;
+  }
+
+  @media (min-width: 48rem) {
+    section[id] {
+      scroll-margin-top: 4.5rem;
+    }
   }
 
   ::selection {
@@ -43,7 +53,7 @@
 }
 
 @utility titulo-seccion {
-  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-size: clamp(2.5rem, min(7vw, 9svh), 5rem);
 }
 
 @media (prefers-reduced-motion: reduce) {

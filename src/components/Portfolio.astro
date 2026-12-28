@@ -5,15 +5,17 @@ import { site } from '../data/site';
 const { titulo, intro, etiqueta, proyectos } = site.portfolio;
 ---
 
-<section id="portfolio" class="contenedor py-14 md:py-20">
-  <h2 class="titulo-seccion">{titulo}</h2>
-  <p class="mt-5 max-w-2xl text-lg leading-relaxed text-suave">{intro}</p>
+<section id="portfolio" class="contenedor pt-8 pb-14 md:pb-20 lg:pt-5">
+  <div class="lg:grid lg:grid-cols-[auto_1fr] lg:items-center lg:gap-12">
+    <h2 class="titulo-seccion">{titulo}</h2>
+    <p class="mt-5 max-w-2xl text-lg leading-relaxed text-suave lg:mt-0 lg:max-w-none lg:text-base">{intro}</p>
+  </div>
 
-  <ul class="mt-10 grid gap-14 md:mt-14 lg:grid-cols-3 lg:gap-7">
+  <ul class="mt-8 grid gap-14 lg:mt-5 lg:grid-cols-3 lg:gap-7">
     {proyectos.map((p) => (
       <li class="md:grid md:grid-cols-[1.2fr_1fr] md:items-center md:gap-10 lg:block">
         <div>
-          <p class="mb-3 inline-block rounded bg-lima px-3 py-1.5 text-sm font-bold text-fondo">{etiqueta}</p>
+          <p class="mb-3 inline-block lg:mb-2 rounded bg-lima px-3 py-1.5 text-sm font-bold text-fondo">{etiqueta}</p>
 
           <div class:list={['navegador', p.estilo]} role="img" aria-label={`${etiqueta}: web de ejemplo para ${p.rubro.toLowerCase()}`}>
             <div class="barra">
@@ -47,9 +49,9 @@ const { titulo, intro, etiqueta, proyectos } = site.portfolio;
           </div>
         </div>
 
-        <div class="mt-5">
-          <h3 class="text-2xl font-extrabold tracking-tight uppercase">{p.rubro}</h3>
-          <p class="mt-1.5 leading-relaxed text-suave">{p.descripcion}</p>
+        <div class="mt-5 lg:mt-3">
+          <h3 class="text-2xl font-extrabold tracking-tight uppercase lg:text-lg lg:leading-tight">{p.rubro}</h3>
+          <p class="mt-1.5 leading-relaxed text-suave lg:mt-0.5 lg:text-sm">{p.descripcion}</p>
         </div>
       </li>
     ))}
@@ -262,5 +264,90 @@ const { titulo, intro, etiqueta, proyectos } = site.portfolio;
   }
   .ropa .nombre {
     align-self: end;
+  }
+
+  /* En compu las tarjetas son más bajas, para que entren enteras en la pantalla */
+  @media (min-width: 64rem) {
+    .barra {
+      padding-block: 1.9cqw;
+    }
+    .pantalla {
+      aspect-ratio: 100 / 84;
+    }
+    .foto {
+      height: var(--alto-foto-compu);
+      object-position: var(--encuadre-compu);
+    }
+    .menu {
+      padding-top: 3.4cqw;
+    }
+    .contenido {
+      padding-bottom: 4.2cqw;
+    }
+    .items {
+      margin-top: 2.8cqw;
+    }
+    .item {
+      padding-block: 1.1cqw;
+    }
+    .pie {
+      margin-top: 2.4cqw;
+    }
+    .boton {
+      padding-block: 2.3cqw;
+    }
+
+    .barberia {
+      --alto-foto-compu: 68cqw;
+      --encuadre-compu: 50% 52%;
+    }
+    .barberia .titulo {
+      font-size: 9.5cqw;
+    }
+    .barberia .items,
+    .restaurante .items {
+      display: grid;
+      grid-template-columns: repeat(3, auto);
+      justify-content: space-between;
+      border-top: 1px solid var(--linea);
+      padding-top: 1.4cqw;
+    }
+    .barberia .item,
+    .restaurante .item {
+      display: grid;
+      padding: 0;
+      border: 0;
+    }
+
+    .restaurante {
+      --alto-foto-compu: 58cqw;
+      --encuadre-compu: 55% 50%;
+      --corte: 58%;
+    }
+    .restaurante .titulo {
+      width: auto;
+      font-size: 7.9cqw;
+      white-space: nowrap;
+    }
+    .restaurante .items {
+      font-size: 3.3cqw;
+    }
+
+    .ropa {
+      --alto-foto-compu: 56cqw;
+      --encuadre-compu: 50% 0%;
+    }
+    .ropa .foto {
+      left: auto;
+      width: 74cqw;
+      mask-image: linear-gradient(#000 62%, transparent), linear-gradient(90deg, transparent, #000 45%);
+      mask-composite: intersect;
+    }
+    .ropa .item {
+      padding: 0;
+    }
+    .ropa .item img {
+      height: 16cqw;
+    }
   }
 </style>
