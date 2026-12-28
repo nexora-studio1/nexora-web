@@ -17,14 +17,22 @@ const { titulo, intro, etiqueta, proyectos } = site.portfolio;
         <div>
           <p class="mb-3 inline-block lg:mb-2 rounded bg-lima px-3 py-1.5 text-sm font-bold text-fondo">{etiqueta}</p>
 
-          <div class:list={['navegador', p.estilo]} role="img" aria-label={`${etiqueta}: web de ejemplo para ${p.rubro.toLowerCase()}`}>
-            <div class="barra">
+          <div class:list={['navegador', p.estilo]} role="group" aria-label={`${etiqueta}: web de ejemplo para ${p.rubro.toLowerCase()}`}>
+            <div class="barra" aria-hidden="true">
               <i></i><i></i><i></i>
               <span class="direccion">{p.direccion}</span>
             </div>
 
             <div class="pantalla">
-              <img class="foto" src={p.foto} alt="" loading="lazy" decoding="async" />
+              <img
+                class="foto"
+                src={p.foto}
+                srcset={`${p.foto.replace('.webp', '-600.webp')} 600w, ${p.foto.replace('.webp', '-800.webp')} 800w, ${p.foto} 1000w`}
+                sizes="(min-width: 64rem) 390px, (min-width: 48rem) 50vw, calc(100vw - 2.5rem)"
+                alt={p.fotoAlt}
+                loading="lazy"
+                decoding="async"
+              />
               <div class="menu">
                 <b>{p.marca}</b>
                 <span class="links">{p.menu.map((m) => <span>{m}</span>)}</span>
@@ -34,7 +42,7 @@ const { titulo, intro, etiqueta, proyectos } = site.portfolio;
                 <div class="items">
                   {p.items.map((item) => (
                     <div class="item">
-                      {item.foto && <img src={item.foto} alt="" loading="lazy" decoding="async" />}
+                      {item.foto && <img src={item.foto} alt={item.fotoAlt} width="240" height="360" loading="lazy" decoding="async" />}
                       <span class="nombre">{item.nombre}</span>
                       <span class="precio">{item.precio}</span>
                     </div>

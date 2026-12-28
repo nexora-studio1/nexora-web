@@ -1,0 +1,31 @@
+---
+import { site } from '../data/site';
+import Base from '../layouts/Base.astro';
+import Isotipo from '../components/Isotipo.astro';
+
+const { seoTitulo, seoDescripcion, titulo, texto, boton } = site.pagina404;
+---
+
+<Base titulo={seoTitulo} descripcion={seoDescripcion} ocultarEnGoogle>
+  <main class="contenedor flex min-h-svh flex-col items-start justify-center py-12">
+    <a href="/" class="flex min-h-11 items-center gap-2.5 text-xl font-extrabold tracking-tight">
+      <Isotipo id="iso-404" class="h-6 w-auto" />
+      {site.marca}
+    </a>
+    <p class="numero mt-8 font-extrabold text-lima">404</p>
+    <h1 class="titulo-seccion mt-4">{titulo}</h1>
+    <p class="mt-5 max-w-lg text-lg leading-relaxed text-suave">{texto}</p>
+    <a
+      href="/"
+      class="mt-8 inline-flex min-h-14 items-center justify-center rounded-lg bg-lima px-7 font-bold text-fondo transition-colors duration-200 hover:bg-white"
+    >{boton}</a>
+  </main>
+</Base>
+
+<style>
+  .numero {
+    font-size: clamp(6rem, min(28vw, 30svh), 14rem);
+    line-height: 0.8;
+    letter-spacing: -0.05em;
+  }
+</style>

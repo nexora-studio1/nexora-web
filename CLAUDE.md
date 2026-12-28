@@ -11,6 +11,8 @@ Web de una sola página para un estudio que hace webs para negocios.
 - Astro + Tailwind CSS 4 (configurado en `src/styles/global.css`, sin `tailwind.config`).
 - Una sola página: `src/pages/index.astro`. Cada sección es un componente en `src/components/`.
 - Responsive, pensado primero para celular.
+- `src/layouts/Base.astro` tiene lo que comparten todas las páginas (título, descripción, vista previa al compartir). La 404 es `src/pages/404.astro`.
+- La dirección pública está en `site` de `astro.config.mjs`; de ahí salen el sitemap, robots y la vista previa. Página nueva: sumarla en `src/pages/sitemap.xml.ts`.
 - No agregar librerías si se puede resolver sin ellas.
 
 ## Diseño
@@ -37,6 +39,8 @@ Web de una sola página para un estudio que hace webs para negocios.
 - Servicios de NEXORA sin precios. Los precios del portfolio son de ejemplo, de las marcas inventadas.
 - Los ejemplos del portfolio llevan siempre la etiqueta "Concepto Demo".
 - El portfolio usa fotos reales (nada de dibujos) en `public/portfolio/`, solo de licencia gratuita. Anotar el origen en `src/data/creditos-fotos.md`.
+- Toda foto lleva texto alternativo (`fotoAlt`) y versiones chicas `-600.webp` y `-800.webp`.
+- La web no recolecta datos: no agregar cookies, formularios ni páginas legales.
 - Nunca inventar clientes, testimonios, premios ni estadísticas.
 - Español rioplatense (vos), en primera persona del plural ("diseñamos", "escribinos").
 

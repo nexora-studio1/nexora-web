@@ -2,12 +2,13 @@
 // El símbolo "N" del logo, redibujado como vector.
 interface Props {
   class?: string;
+  etiqueta?: string; // descripción para lectores de pantalla; sin ella el logo es decorativo
   id: string; // distinto en cada uso, para que el degradado no se mezcle
 }
-const { class: clase, id } = Astro.props;
+const { class: clase, etiqueta, id } = Astro.props;
 ---
 
-<svg class={clase} viewBox="555 705 818 537" aria-hidden="true">
+<svg class={clase} viewBox="555 705 818 537" role={etiqueta ? 'img' : undefined} aria-label={etiqueta} aria-hidden={etiqueta ? undefined : 'true'}>
   <defs>
     <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="985" y1="0" x2="1135" y2="0">
       <stop stop-color="#fff"></stop>

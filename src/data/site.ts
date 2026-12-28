@@ -21,6 +21,16 @@ export const site = {
     titulo: 'NEXORA Creative Studio | Webs para negocios',
     descripcion:
       'Diseñamos webs rápidas y modernas para que tu negocio consiga clientes por WhatsApp.',
+    // Describe la imagen que aparece al compartir el link (public/compartir.jpg)
+    imagenAlt: 'Logo de NEXORA Creative Studio con la frase: Tu negocio merece una web que venda',
+  },
+
+  pagina404: {
+    seoTitulo: 'Página no encontrada | NEXORA Creative Studio',
+    seoDescripcion: 'Esta página no existe. Volvé al inicio de NEXORA Creative Studio.',
+    titulo: 'Esta página no existe',
+    texto: 'Puede que el link esté mal escrito o que la página ya no esté.',
+    boton: 'Volver al inicio',
   },
 
   // Texto de los botones de contacto
@@ -75,12 +85,13 @@ export const site = {
         marca: 'FILO',
         direccion: 'filo-barberia.com',
         foto: '/portfolio/filo-barberia.webp',
+        fotoAlt: 'Barbero cortándole el pelo con tijera y peine a un cliente con barba',
         menu: ['Servicios', 'Turnos', 'Contacto'],
         titulo: 'Corte. Barba. Listo.',
         items: [
-          { nombre: 'Corte', precio: '$15.000', foto: '' },
-          { nombre: 'Barba', precio: '$10.000', foto: '' },
-          { nombre: 'Corte + barba', precio: '$22.000', foto: '' },
+          { nombre: 'Corte', precio: '$15.000', foto: '', fotoAlt: '' },
+          { nombre: 'Barba', precio: '$10.000', foto: '', fotoAlt: '' },
+          { nombre: 'Corte + barba', precio: '$22.000', foto: '', fotoAlt: '' },
         ],
         boton: 'Reservar turno',
         horario: 'Mar a sáb, 10 a 20 h',
@@ -92,12 +103,13 @@ export const site = {
         marca: 'Brasa',
         direccion: 'brasa-restaurante.com',
         foto: '/portfolio/brasa-restaurante.webp',
+        fotoAlt: 'Plato de entraña a la parrilla con papas fritas y perejil sobre una mesa de madera',
         menu: ['Carta', 'Reservas', 'Dónde estamos'],
         titulo: 'Fuego lento, mesa larga',
         items: [
-          { nombre: 'Entraña con papas', precio: '$29.000', foto: '' },
-          { nombre: 'Ojo de bife', precio: '$32.000', foto: '' },
-          { nombre: 'Provoleta a la brasa', precio: '$14.000', foto: '' },
+          { nombre: 'Entraña con papas', precio: '$29.000', foto: '', fotoAlt: '' },
+          { nombre: 'Ojo de bife', precio: '$32.000', foto: '', fotoAlt: '' },
+          { nombre: 'Provoleta a la brasa', precio: '$14.000', foto: '', fotoAlt: '' },
         ],
         boton: 'Ver la carta',
         horario: 'Mar a dom, 20 a 00 h',
@@ -109,11 +121,12 @@ export const site = {
         marca: 'OTRA',
         direccion: 'otra-ropa.com',
         foto: '/portfolio/otra-ropa.webp',
+        fotoAlt: 'Hombre joven con un buzo claro con capucha, al aire libre',
         menu: ['Buzos', 'Remeras', 'Pedidos'],
         titulo: 'Nueva temporada',
         items: [
-          { nombre: 'Buzo Arena', precio: '$65.000', foto: '/portfolio/otra-buzo-arena.webp' },
-          { nombre: 'Buzo Cacao', precio: '$68.000', foto: '/portfolio/otra-buzo-cacao.webp' },
+          { nombre: 'Buzo Arena', precio: '$65.000', foto: '/portfolio/otra-buzo-arena.webp', fotoAlt: 'Persona con un buzo color arena con capucha y anteojos de sol' },
+          { nombre: 'Buzo Cacao', precio: '$68.000', foto: '/portfolio/otra-buzo-cacao.webp', fotoAlt: 'Persona con un buzo marrón cacao con la capucha puesta' },
         ],
         boton: 'Ver todo',
         horario: 'Lun a sáb, 10 a 20 h',

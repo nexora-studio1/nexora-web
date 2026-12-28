@@ -1,7 +1,6 @@
 ---
-import '@fontsource-variable/montserrat';
-import '../styles/global.css';
 import { site } from '../data/site';
+import Base from '../layouts/Base.astro';
 import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
 import Servicios from '../components/Servicios.astro';
@@ -12,28 +11,15 @@ import CtaFinal from '../components/CtaFinal.astro';
 import Footer from '../components/Footer.astro';
 ---
 
-<!doctype html>
-<html lang="es-AR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{site.seo.titulo}</title>
-    <meta name="description" content={site.seo.descripcion} />
-    <meta property="og:title" content={site.seo.titulo} />
-    <meta property="og:description" content={site.seo.descripcion} />
-    <meta name="theme-color" content="#0A0A0A" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  </head>
-  <body>
-    <Navbar />
-    <main>
-      <Hero />
-      <Servicios />
-      <Portfolio />
-      <Proceso />
-      <Preguntas />
-      <CtaFinal />
-    </main>
-    <Footer />
-  </body>
-</html>
+<Base titulo={site.seo.titulo} descripcion={site.seo.descripcion}>
+  <Navbar />
+  <main>
+    <Hero />
+    <Servicios />
+    <Portfolio />
+    <Proceso />
+    <Preguntas />
+    <CtaFinal />
+  </main>
+  <Footer />
+</Base>
