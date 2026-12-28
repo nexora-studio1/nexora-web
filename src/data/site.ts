@@ -34,7 +34,8 @@ export const site = {
 
   hero: {
     titulo: 'Tu negocio merece una web que venda',
-    subtitulo: 'Webs rápidas y modernas para que tus clientes te encuentren y te escriban por WhatsApp.',
+    subtitulo:
+      'Diseñamos páginas web modernas, rápidas y adaptadas a celulares para que tu negocio muestre lo que ofrece y reciba consultas por WhatsApp.',
     botonSecundario: 'Ver ejemplos',
   },
 
@@ -52,8 +53,8 @@ export const site = {
         ideal: 'Para locales, profesionales y emprendimientos.',
       },
       {
-        nombre: 'Tienda online',
-        descripcion: 'Tus productos ordenados y fáciles de comprar desde el celular.',
+        nombre: 'Catálogo digital',
+        descripcion: 'Mostrá tus productos con fotos y precios, y recibí los pedidos directo por WhatsApp, sin complicaciones.',
         ideal: 'Para marcas que quieren vender todos los días.',
       },
     ],
