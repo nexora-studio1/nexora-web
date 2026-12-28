@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Montserrat Variable', 'Montserrat', system-ui, sans-serif;
+  --color-fondo: #0a0a0a;
+  --color-lima: #b6ff00;
+  --color-suave: #a9ada3;
+  --color-linea: #2a2c27;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    background: var(--color-fondo);
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-fondo font-sans text-white antialiased;
+  }
+
+  h1,
+  h2 {
+    @apply font-extrabold uppercase text-balance;
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+  }
+
+  ::selection {
+    background: var(--color-lima);
+    color: var(--color-fondo);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-lima);
+    outline-offset: 4px;
+  }
+}
+
+@utility contenedor {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+}
+
+@utility titulo-seccion {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

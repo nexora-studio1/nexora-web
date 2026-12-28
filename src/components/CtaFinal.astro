@@ -1,0 +1,20 @@
+---
+import { site } from '../data/site';
+import BotonWhatsapp from './BotonWhatsapp.astro';
+---
+
+<section class="mt-8 bg-lima text-fondo">
+  <div class="contenedor py-20 md:py-28">
+    <h2 class="titulo-cta max-w-5xl">{site.cta.titulo}</h2>
+    <p class="mt-6 text-lg font-medium sm:text-xl">{site.cta.texto}</p>
+    <div class="mt-8 grid sm:block">
+      <BotonWhatsapp texto={site.cta.boton} variante="negro" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .titulo-cta {
+    font-size: clamp(2.6rem, 9vw, 7rem);
+  }
+</style>

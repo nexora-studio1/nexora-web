@@ -1,0 +1,21 @@
+---
+// El símbolo "N" del logo, redibujado como vector.
+interface Props {
+  class?: string;
+  id: string; // distinto en cada uso, para que el degradado no se mezcle
+}
+const { class: clase, id } = Astro.props;
+---
+
+<svg class={clase} viewBox="555 705 818 537" aria-hidden="true">
+  <defs>
+    <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="985" y1="0" x2="1135" y2="0">
+      <stop stop-color="#fff"></stop>
+      <stop offset="1" stop-color="#b6ff00"></stop>
+    </linearGradient>
+  </defs>
+  <path class="pieza-sombra" fill="#7fb80a" d="M764 992 984 1199H905Q896 1199 888 1192L747 1066Z"></path>
+  <path class="pieza-izq" fill="#fff" d="M660 895 764 992 735 1106 559 1238Z"></path>
+  <path class="pieza-diagonal" fill={`url(#${id})`} d="M692 811Q710 794 735 794H800Q832 794 862 819L1254 1160Q1234 1201 1190 1201H1145Q1135 1201 1128 1195Z"></path>
+  <path class="pieza-der" fill="#b6ff00" d="M1369 710 1177 863 1149 975 1272 1086Z"></path>
+</svg>

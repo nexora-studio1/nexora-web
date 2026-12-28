@@ -1,0 +1,24 @@
+---
+// Todos los botones de contacto usan este componente.
+import { whatsappUrl } from '../data/site';
+
+interface Props {
+  texto: string;
+  variante?: 'lima' | 'negro';
+  chico?: boolean;
+}
+const { texto, variante = 'lima', chico = false } = Astro.props;
+---
+
+<a
+  href={whatsappUrl}
+  target="_blank"
+  rel="noopener"
+  class:list={[
+    'inline-flex items-center justify-center rounded-lg text-center font-bold whitespace-nowrap transition-colors duration-200',
+    chico ? 'min-h-11 px-4 text-sm' : 'min-h-14 px-7 text-base',
+    variante === 'lima'
+      ? 'bg-lima text-fondo hover:bg-white'
+      : 'bg-fondo text-white hover:bg-white hover:text-fondo focus-visible:outline-fondo',
+  ]}
+>{texto}</a>

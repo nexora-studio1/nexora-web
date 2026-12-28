@@ -1,0 +1,155 @@
+---
+// Las tres "webs" de ejemplo están dibujadas con código: no usan fotos ni marcas reales.
+import { site } from '../data/site';
+
+const { titulo, intro, etiqueta, barberia, restaurante, ropa } = site.portfolio;
+const proyectos = [
+  { ...barberia, tipo: 'barberia' },
+  { ...restaurante, tipo: 'restaurante' },
+  { ...ropa, tipo: 'ropa' },
+];
+---
+
+<section id="portfolio" class="contenedor py-14 md:py-20">
+  <h2 class="titulo-seccion">{titulo}</h2>
+  <p class="mt-5 max-w-xl text-lg leading-relaxed text-suave">{intro}</p>
+
+  <ul class="mt-10 grid gap-12 md:mt-14 md:grid-cols-3 md:gap-6 lg:gap-8">
+    {proyectos.map(({ tipo, rubro, descripcion, demo }) => (
+      <li>
+        <div class:list={['demo', tipo]} aria-hidden="true">
+          {tipo === 'restaurante' && (
+            <svg class="dibujo" viewBox="0 0 200 200">
+              <circle cx="100" cy="100" r="98" fill="#f6ead2" />
+              <circle cx="100" cy="100" r="70" fill="none" stroke="#d9c7a0" stroke-width="2" />
+              <path d="M58 112c0-34 28-56 58-50 24 5 34 28 24 48-11 23-36 32-58 27-15-3-24-12-24-25z" fill="#6b2413" />
+              <path d="M76 92l38 38M91 78l42 42M110 70l32 32" stroke="#2e0d06" stroke-width="6" stroke-linecap="round" />
+              <path d="M62 62c12-14 30-10 32 4-14 8-26 6-32-4zM70 74c-14-4-24 6-20 18 12-1 19-8 20-18z" fill="#3f7a35" />
+            </svg>
+          )}
+          {tipo === 'ropa' && (
+            <svg class="dibujo" viewBox="0 0 200 190">
+              <path d="M68 12 14 40l16 46 24-10v102h92V76l24 10 16-46-54-28c-6 14-18 20-32 20S74 26 68 12z" fill="#2b1a5a" />
+              <path d="M68 12c6 14 18 20 32 20s26-6 32-20" fill="none" stroke="#ff6b3d" stroke-width="7" />
+              <circle cx="100" cy="98" r="24" fill="#ff6b3d" />
+            </svg>
+          )}
+          <span class="demo-marca">{demo.marca}</span>
+          <span class="demo-titulo">{demo.titulo}</span>
+          <span class="demo-boton">{demo.boton}</span>
+        </div>
+        <p class="mt-5 inline-block rounded bg-lima px-2.5 py-1 text-sm font-bold text-fondo">{etiqueta}</p>
+        <h3 class="mt-3 text-2xl font-extrabold tracking-tight uppercase">{rubro}</h3>
+        <p class="mt-1.5 leading-relaxed text-suave">{descripcion}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  /* cqw = porcentaje del ancho de la tarjeta: el dibujo escala entero */
+  .demo {
+    container-type: inline-size;
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+  .demo > * {
+    position: absolute;
+  }
+  .demo-marca {
+    top: 6cqw;
+    left: 7cqw;
+    font-size: 6.5cqw;
+    font-weight: 800;
+  }
+  .demo-titulo {
+    left: 7cqw;
+    line-height: 0.95;
+  }
+  .demo-boton {
+    left: 7cqw;
+    bottom: 7cqw;
+    padding: 3cqw 5cqw;
+    font-size: 4.2cqw;
+    font-weight: 700;
+  }
+
+  /* Barbería: azul noche y el poste de barbero */
+  .barberia {
+    background: #14306b;
+    color: #fff;
+  }
+  .barberia::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 20cqw;
+    background: repeating-linear-gradient(-45deg, #fff 0 8cqw, #d92b34 8cqw 16cqw, #fff 16cqw 24cqw, #14306b 24cqw 32cqw);
+  }
+  .barberia .demo-marca {
+    text-transform: uppercase;
+  }
+  .barberia .demo-titulo {
+    bottom: 27cqw;
+    width: 65cqw;
+    font-size: 16cqw;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+  }
+  .barberia .demo-boton {
+    background: #d92b34;
+  }
+
+  /* Restaurante: plato visto desde arriba */
+  .restaurante {
+    background: #d9482b;
+    color: #fff4de;
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+  .restaurante .dibujo {
+    width: 82cqw;
+    top: -8cqw;
+    right: -22cqw;
+  }
+  .restaurante .demo-titulo {
+    bottom: 26cqw;
+    width: 80cqw;
+    font-size: 13.5cqw;
+    letter-spacing: -0.02em;
+  }
+  .restaurante .demo-boton {
+    border-radius: 99px;
+    background: #fff4de;
+    color: #6b2413;
+  }
+
+  /* Ropa: vidriera con la prenda en el centro */
+  .ropa {
+    background: #cdbcf4;
+    color: #2b1a5a;
+  }
+  .ropa .dibujo {
+    width: 66cqw;
+    left: 17cqw;
+    top: 20cqw;
+  }
+  .ropa .demo-marca {
+    text-transform: lowercase;
+  }
+  .ropa .demo-titulo {
+    bottom: 8cqw;
+    width: 46cqw;
+    font-size: 8cqw;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .ropa .demo-boton {
+    right: 7cqw;
+    left: auto;
+    background: #2b1a5a;
+    color: #fff;
+  }
+</style>

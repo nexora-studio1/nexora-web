@@ -1,0 +1,30 @@
+---
+import { site } from '../data/site';
+---
+
+<section id="proceso" class="contenedor py-14 md:py-20">
+  <h2 class="titulo-seccion">{site.proceso.titulo}</h2>
+  <!-- En compu los pasos suben como una escalera hasta "Tu web online" -->
+  <ol class="mt-10 grid gap-9 md:mt-14 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+    {site.proceso.pasos.map((paso, i) => (
+      <li class="paso grid grid-cols-[3.5rem_1fr] border-t-4 border-white pt-5 last:border-lima lg:block" style={`--subida:${3 - i}`}>
+        <span class="numero text-4xl leading-none font-extrabold tracking-tight lg:text-6xl" aria-hidden="true">{i + 1}</span>
+        <div>
+          <h3 class="text-xl leading-snug font-bold lg:mt-6">{paso.titulo}</h3>
+          <p class="mt-2 leading-relaxed text-suave">{paso.texto}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .paso:last-child .numero {
+    color: var(--color-lima);
+  }
+  @media (min-width: 64rem) {
+    .paso {
+      margin-top: calc(var(--subida) * 2.75rem);
+    }
+  }
+</style>
