@@ -37,7 +37,7 @@ Web de una sola página para un estudio que hace webs para negocios.
 - Los ejemplos del portfolio llevan siempre la etiqueta "Concepto Demo".
 - El portfolio usa fotos reales (nada de dibujos) en `public/portfolio/`, solo de licencia gratuita. Anotar el origen en `src/data/creditos-fotos.md`.
 - Nunca inventar clientes, testimonios, premios ni estadísticas.
-- Español rioplatense (vos), en primera persona del singular.
+- Español rioplatense (vos), en primera persona del plural ("diseñamos", "escribinos").
 
 ## Comandos
 - `npm run dev`: ver la web en la compu (http://localhost:4321)

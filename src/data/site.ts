@@ -20,7 +20,7 @@ export const site = {
   seo: {
     titulo: 'NEXORA Creative Studio | Webs para negocios',
     descripcion:
-      'Diseño webs rápidas y modernas para que tu negocio consiga clientes por WhatsApp.',
+      'Diseñamos webs rápidas y modernas para que tu negocio consiga clientes por WhatsApp.',
   },
 
   // Texto de los botones de contacto
@@ -108,7 +108,7 @@ export const site = {
         marca: 'OTRA',
         direccion: 'otra-ropa.com',
         foto: '/portfolio/otra-ropa.webp',
-        menu: ['Buzos', 'Remeras', 'Carrito'],
+        menu: ['Buzos', 'Remeras', 'Pedidos'],
         titulo: 'Nueva temporada',
         items: [
           { nombre: 'Buzo Arena', precio: '$65.000', foto: '/portfolio/otra-buzo-arena.webp' },
@@ -123,16 +123,16 @@ export const site = {
   proceso: {
     titulo: 'Proceso',
     pasos: [
-      { titulo: 'Hablamos por WhatsApp', texto: 'Me contás qué hacés y qué necesitás.' },
-      { titulo: 'Diseño tu propuesta', texto: 'Preparo una idea pensada para tu negocio.' },
-      { titulo: 'Revisamos juntos', texto: 'La ves, me decís qué cambiar y la ajusto.' },
-      { titulo: 'Tu web online', texto: 'La publico y queda lista para compartir.' },
+      { titulo: 'Hablamos por WhatsApp', texto: 'Nos contás qué hacés y qué necesitás.' },
+      { titulo: 'Diseñamos tu propuesta', texto: 'Preparamos una idea pensada para tu negocio.' },
+      { titulo: 'Revisamos juntos', texto: 'La ves, nos decís qué cambiar y la ajustamos.' },
+      { titulo: 'Tu web online', texto: 'La publicamos y queda lista para compartir.' },
     ],
   },
 
   cta: {
     titulo: '¿Listo para tener tu web?',
-    texto: 'Escribime y contame sobre tu negocio.',
+    texto: 'Escribinos y contanos sobre tu negocio.',
     boton: 'Hablemos por WhatsApp',
   },
 };
