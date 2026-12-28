@@ -33,8 +33,9 @@ Web de una sola página para un estudio que hace webs para negocios.
 - Todos los textos y el WhatsApp viven en `src/data/site.ts`. No escribir textos sueltos en los componentes.
 - Todos los botones de contacto usan `BotonWhatsapp.astro`.
 - El WhatsApp real ya está cargado en `src/data/site.ts`.
-- Servicios sin precios.
+- Servicios de NEXORA sin precios. Los precios del portfolio son de ejemplo, de las marcas inventadas.
 - Los ejemplos del portfolio llevan siempre la etiqueta "Concepto Demo".
+- El portfolio usa fotos reales (nada de dibujos) en `public/portfolio/`, solo de licencia gratuita. Anotar el origen en `src/data/creditos-fotos.md`.
 - Nunca inventar clientes, testimonios, premios ni estadísticas.
 - Español rioplatense (vos), en primera persona del singular.
 

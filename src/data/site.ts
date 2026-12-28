@@ -59,25 +59,64 @@ export const site = {
     ],
   },
 
+  // Marcas, direcciones, precios y horarios INVENTADOS: son conceptos demo, no clientes.
   portfolio: {
     titulo: 'Portfolio',
-    intro: 'Tres ideas de diseño para mostrarte cómo podría verse tu web. Son conceptos propios, no trabajos para clientes.',
+    intro:
+      'Tres ideas de diseño para mostrarte cómo podría verse tu web. Son conceptos propios, no trabajos para clientes: las marcas, los precios y los horarios son de ejemplo.',
     etiqueta: 'Concepto Demo',
-    barberia: {
-      rubro: 'Barbería',
-      descripcion: 'Turnos a un toque y los servicios a la vista.',
-      demo: { marca: 'Filo', titulo: 'Corte. Barba. Listo.', boton: 'Reservar turno' },
-    },
-    restaurante: {
-      rubro: 'Restaurante',
-      descripcion: 'La carta siempre a mano y reservas por WhatsApp.',
-      demo: { marca: 'Brasa', titulo: 'Fuego lento, mesa larga', boton: 'Ver la carta' },
-    },
-    ropa: {
-      rubro: 'Tienda de ropa',
-      descripcion: 'Un catálogo que se recorre como una vidriera.',
-      demo: { marca: 'Otra', titulo: 'Nueva temporada', boton: 'Ver todo' },
-    },
+    proyectos: [
+      {
+        estilo: 'barberia',
+        rubro: 'Barbería',
+        descripcion: 'Turnos a un toque y los servicios a la vista.',
+        marca: 'FILO',
+        direccion: 'filo-barberia.com',
+        foto: '/portfolio/filo-barberia.webp',
+        menu: ['Servicios', 'Turnos', 'Contacto'],
+        titulo: 'Corte. Barba. Listo.',
+        items: [
+          { nombre: 'Corte', precio: '$15.000', foto: '' },
+          { nombre: 'Barba', precio: '$10.000', foto: '' },
+          { nombre: 'Corte + barba', precio: '$22.000', foto: '' },
+        ],
+        boton: 'Reservar turno',
+        horario: 'Mar a sáb, 10 a 20 h',
+      },
+      {
+        estilo: 'restaurante',
+        rubro: 'Restaurante',
+        descripcion: 'La carta siempre a mano y reservas por WhatsApp.',
+        marca: 'Brasa',
+        direccion: 'brasa-restaurante.com',
+        foto: '/portfolio/brasa-restaurante.webp',
+        menu: ['Carta', 'Reservas', 'Dónde estamos'],
+        titulo: 'Fuego lento, mesa larga',
+        items: [
+          { nombre: 'Entraña con papas', precio: '$29.000', foto: '' },
+          { nombre: 'Ojo de bife', precio: '$32.000', foto: '' },
+          { nombre: 'Provoleta a la brasa', precio: '$14.000', foto: '' },
+        ],
+        boton: 'Ver la carta',
+        horario: 'Mar a dom, 20 a 00 h',
+      },
+      {
+        estilo: 'ropa',
+        rubro: 'Tienda de ropa',
+        descripcion: 'Un catálogo que se recorre como una vidriera.',
+        marca: 'OTRA',
+        direccion: 'otra-ropa.com',
+        foto: '/portfolio/otra-ropa.webp',
+        menu: ['Buzos', 'Remeras', 'Carrito'],
+        titulo: 'Nueva temporada',
+        items: [
+          { nombre: 'Buzo Arena', precio: '$65.000', foto: '/portfolio/otra-buzo-arena.webp' },
+          { nombre: 'Buzo Cacao', precio: '$68.000', foto: '/portfolio/otra-buzo-cacao.webp' },
+        ],
+        boton: 'Ver todo',
+        horario: 'Lun a sáb, 10 a 20 h',
+      },
+    ],
   },
 
   proceso: {

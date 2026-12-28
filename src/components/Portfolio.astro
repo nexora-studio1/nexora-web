@@ -1,155 +1,266 @@
 ---
-// Las tres "webs" de ejemplo están dibujadas con código: no usan fotos ni marcas reales.
+// Tres webs de ejemplo dentro de un marco de navegador. Textos y precios: src/data/site.ts
 import { site } from '../data/site';
 
-const { titulo, intro, etiqueta, barberia, restaurante, ropa } = site.portfolio;
-const proyectos = [
-  { ...barberia, tipo: 'barberia' },
-  { ...restaurante, tipo: 'restaurante' },
-  { ...ropa, tipo: 'ropa' },
-];
+const { titulo, intro, etiqueta, proyectos } = site.portfolio;
 ---
 
 <section id="portfolio" class="contenedor py-14 md:py-20">
   <h2 class="titulo-seccion">{titulo}</h2>
-  <p class="mt-5 max-w-xl text-lg leading-relaxed text-suave">{intro}</p>
+  <p class="mt-5 max-w-2xl text-lg leading-relaxed text-suave">{intro}</p>
 
-  <ul class="mt-10 grid gap-12 md:mt-14 md:grid-cols-3 md:gap-6 lg:gap-8">
-    {proyectos.map(({ tipo, rubro, descripcion, demo }) => (
-      <li>
-        <div class:list={['demo', tipo]} aria-hidden="true">
-          {tipo === 'restaurante' && (
-            <svg class="dibujo" viewBox="0 0 200 200">
-              <circle cx="100" cy="100" r="98" fill="#f6ead2" />
-              <circle cx="100" cy="100" r="70" fill="none" stroke="#d9c7a0" stroke-width="2" />
-              <path d="M58 112c0-34 28-56 58-50 24 5 34 28 24 48-11 23-36 32-58 27-15-3-24-12-24-25z" fill="#6b2413" />
-              <path d="M76 92l38 38M91 78l42 42M110 70l32 32" stroke="#2e0d06" stroke-width="6" stroke-linecap="round" />
-              <path d="M62 62c12-14 30-10 32 4-14 8-26 6-32-4zM70 74c-14-4-24 6-20 18 12-1 19-8 20-18z" fill="#3f7a35" />
-            </svg>
-          )}
-          {tipo === 'ropa' && (
-            <svg class="dibujo" viewBox="0 0 200 190">
-              <path d="M68 12 14 40l16 46 24-10v102h92V76l24 10 16-46-54-28c-6 14-18 20-32 20S74 26 68 12z" fill="#2b1a5a" />
-              <path d="M68 12c6 14 18 20 32 20s26-6 32-20" fill="none" stroke="#ff6b3d" stroke-width="7" />
-              <circle cx="100" cy="98" r="24" fill="#ff6b3d" />
-            </svg>
-          )}
-          <span class="demo-marca">{demo.marca}</span>
-          <span class="demo-titulo">{demo.titulo}</span>
-          <span class="demo-boton">{demo.boton}</span>
+  <ul class="mt-10 grid gap-14 md:mt-14 lg:grid-cols-3 lg:gap-7">
+    {proyectos.map((p) => (
+      <li class="md:grid md:grid-cols-[1.2fr_1fr] md:items-center md:gap-10 lg:block">
+        <div>
+          <p class="mb-3 inline-block rounded bg-lima px-3 py-1.5 text-sm font-bold text-fondo">{etiqueta}</p>
+
+          <div class:list={['navegador', p.estilo]} role="img" aria-label={`${etiqueta}: web de ejemplo para ${p.rubro.toLowerCase()}`}>
+            <div class="barra">
+              <i></i><i></i><i></i>
+              <span class="direccion">{p.direccion}</span>
+            </div>
+
+            <div class="pantalla">
+              <img class="foto" src={p.foto} alt="" loading="lazy" decoding="async" />
+              <div class="menu">
+                <b>{p.marca}</b>
+                <span class="links">{p.menu.map((m) => <span>{m}</span>)}</span>
+              </div>
+              <div class="contenido">
+                <p class="titulo">{p.titulo}</p>
+                <div class="items">
+                  {p.items.map((item) => (
+                    <div class="item">
+                      {item.foto && <img src={item.foto} alt="" loading="lazy" decoding="async" />}
+                      <span class="nombre">{item.nombre}</span>
+                      <span class="precio">{item.precio}</span>
+                    </div>
+                  ))}
+                </div>
+                <div class="pie">
+                  <span class="boton">{p.boton}</span>
+                  <span>{p.horario}</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-        <p class="mt-5 inline-block rounded bg-lima px-2.5 py-1 text-sm font-bold text-fondo">{etiqueta}</p>
-        <h3 class="mt-3 text-2xl font-extrabold tracking-tight uppercase">{rubro}</h3>
-        <p class="mt-1.5 leading-relaxed text-suave">{descripcion}</p>
+
+        <div class="mt-5">
+          <h3 class="text-2xl font-extrabold tracking-tight uppercase">{p.rubro}</h3>
+          <p class="mt-1.5 leading-relaxed text-suave">{p.descripcion}</p>
+        </div>
       </li>
     ))}
   </ul>
 </section>
 
 <style>
-  /* cqw = porcentaje del ancho de la tarjeta: el dibujo escala entero */
-  .demo {
+  /* cqw = porcentaje del ancho del navegador: toda la web de ejemplo escala junta */
+  .navegador {
     container-type: inline-size;
-    position: relative;
-    aspect-ratio: 4 / 5;
     overflow: hidden;
     border-radius: 12px;
+    background: var(--fondo);
+    color: var(--texto);
+    transition:
+      transform 0.3s ease-out,
+      box-shadow 0.3s ease-out;
   }
-  .demo > * {
+  @media (hover: hover) {
+    .navegador:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 22px 50px -8px rgb(182 255 0 / 0.16);
+    }
+  }
+
+  .barra {
+    display: flex;
+    align-items: center;
+    gap: 1.6cqw;
+    padding: 2.6cqw 3.5cqw;
+    background: #2b2d30;
+  }
+  .barra i {
+    width: 2.6cqw;
+    height: 2.6cqw;
+    border-radius: 50%;
+    background: #ff5f57;
+  }
+  .barra i:nth-child(2) {
+    background: #febc2e;
+  }
+  .barra i:nth-child(3) {
+    background: #28c840;
+  }
+  .direccion {
+    flex: 1;
+    margin-left: 2cqw;
+    padding: 1.3cqw 3.5cqw;
+    border-radius: 99px;
+    background: #17181a;
+    color: #d5d7da;
+    font-size: 3.3cqw;
+    font-weight: 500;
+  }
+
+  .pantalla {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    aspect-ratio: 10 / 13;
+  }
+  .foto {
     position: absolute;
+    inset: 0 0 auto;
+    width: 100%;
+    height: var(--alto-foto);
+    object-fit: cover;
+    object-position: var(--encuadre);
+    mask-image: linear-gradient(#000 var(--corte, 68%), transparent);
   }
-  .demo-marca {
-    top: 6cqw;
-    left: 7cqw;
-    font-size: 6.5cqw;
+  .menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4cqw 5cqw 9cqw;
+    background: linear-gradient(var(--velo), transparent);
+  }
+  .menu b {
+    font-size: 5.6cqw;
     font-weight: 800;
+    line-height: 1;
   }
-  .demo-titulo {
-    left: 7cqw;
+  .links {
+    display: flex;
+    gap: 3.6cqw;
+    font-size: 3.2cqw;
+    font-weight: 600;
+  }
+  .contenido {
+    position: relative;
+    padding: 0 5cqw 5cqw;
+  }
+  .titulo {
     line-height: 0.95;
   }
-  .demo-boton {
-    left: 7cqw;
-    bottom: 7cqw;
-    padding: 3cqw 5cqw;
-    font-size: 4.2cqw;
+  .items {
+    margin-top: 4cqw;
+    font-size: 3.7cqw;
+    font-weight: 500;
+  }
+  .item {
+    display: flex;
+    justify-content: space-between;
+    padding: 1.7cqw 0;
+    border-top: 1px solid var(--linea);
+  }
+  .precio {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .pie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 3.5cqw;
+    font-size: 3.3cqw;
+    font-weight: 500;
+  }
+  .boton {
+    padding: 3cqw 4.6cqw;
+    border-radius: var(--radio);
+    background: var(--accion);
+    color: var(--accion-texto);
+    font-size: 3.7cqw;
     font-weight: 700;
   }
 
-  /* Barbería: azul noche y el poste de barbero */
   .barberia {
-    background: #14306b;
-    color: #fff;
+    --fondo: #0f1216;
+    --texto: #fff;
+    --velo: rgb(8 10 13 / 0.85);
+    --linea: rgb(255 255 255 / 0.2);
+    --accion: #d92b34;
+    --accion-texto: #fff;
+    --radio: 0;
+    --alto-foto: 92cqw;
+    --encuadre: 50% 70%;
   }
-  .barberia::after {
-    content: '';
-    position: absolute;
-    inset: 0 0 0 auto;
-    width: 20cqw;
-    background: repeating-linear-gradient(-45deg, #fff 0 8cqw, #d92b34 8cqw 16cqw, #fff 16cqw 24cqw, #14306b 24cqw 32cqw);
-  }
-  .barberia .demo-marca {
-    text-transform: uppercase;
-  }
-  .barberia .demo-titulo {
-    bottom: 27cqw;
-    width: 65cqw;
-    font-size: 16cqw;
+  .barberia .titulo {
+    width: 60cqw;
+    font-size: 11.5cqw;
     font-weight: 900;
     letter-spacing: -0.04em;
     text-transform: uppercase;
   }
-  .barberia .demo-boton {
-    background: #d92b34;
-  }
 
-  /* Restaurante: plato visto desde arriba */
   .restaurante {
-    background: #d9482b;
-    color: #fff4de;
+    --fondo: #2a130b;
+    --texto: #fff1da;
+    --velo: rgb(30 12 6 / 0.85);
+    --linea: rgb(255 241 218 / 0.22);
+    --accion: #e8a33d;
+    --accion-texto: #2a130b;
+    --radio: 99px;
+    --alto-foto: 80cqw;
+    --corte: 42%;
+    --encuadre: 55% 50%;
+  }
+  .restaurante .titulo,
+  .restaurante .menu b {
     font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 400;
   }
-  .restaurante .dibujo {
-    width: 82cqw;
-    top: -8cqw;
-    right: -22cqw;
-  }
-  .restaurante .demo-titulo {
-    bottom: 26cqw;
-    width: 80cqw;
-    font-size: 13.5cqw;
+  .restaurante .titulo {
+    width: 70cqw;
+    font-size: 11.5cqw;
     letter-spacing: -0.02em;
   }
-  .restaurante .demo-boton {
-    border-radius: 99px;
-    background: #fff4de;
-    color: #6b2413;
-  }
 
-  /* Ropa: vidriera con la prenda en el centro */
   .ropa {
-    background: #cdbcf4;
-    color: #2b1a5a;
+    --fondo: #f3f2ef;
+    --texto: #1b1c1e;
+    --velo: rgb(243 242 239 / 0.97);
+    --linea: transparent;
+    --accion: #1b1c1e;
+    --accion-texto: #fff;
+    --radio: 4px;
+    --alto-foto: 88cqw;
+    --encuadre: 50% 0%;
   }
-  .ropa .dibujo {
-    width: 66cqw;
-    left: 17cqw;
-    top: 20cqw;
-  }
-  .ropa .demo-marca {
-    text-transform: lowercase;
-  }
-  .ropa .demo-titulo {
-    bottom: 8cqw;
-    width: 46cqw;
-    font-size: 8cqw;
+  .ropa .titulo {
+    font-size: 9.6cqw;
     font-weight: 800;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.045em;
+    white-space: nowrap;
   }
-  .ropa .demo-boton {
-    right: 7cqw;
-    left: auto;
-    background: #2b1a5a;
-    color: #fff;
+  .ropa .items {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4cqw;
+    font-size: 3.4cqw;
+  }
+  .ropa .item {
+    display: grid;
+    grid-template-columns: 17cqw 1fr;
+    align-content: center;
+    column-gap: 3cqw;
+    padding: 0;
+    border: 0;
+  }
+  .ropa .item img {
+    grid-row: span 2;
+    width: 17cqw;
+    height: 21cqw;
+    border-radius: 4px;
+    object-fit: cover;
+    object-position: 50% 75%;
+  }
+  .ropa .nombre {
+    align-self: end;
   }
 </style>
